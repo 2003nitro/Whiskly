@@ -59,6 +59,15 @@ export class RecipePage {
     if (this.photo()) this.clearView.update(v => !v);
   }
 
+
+  toolIcon(name: string): string {
+    return this.service.toolIconUrl(name);
+  }
+
+  hideBroken(event: Event): void {
+    (event.target as HTMLImageElement).style.display = 'none';
+  }
+
    isChecked(id: number): boolean {
     return this.checked().has(id);
   }

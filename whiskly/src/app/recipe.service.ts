@@ -30,6 +30,8 @@ export interface RecipeDetail extends RecipeSummary {
   cook_minutes: number | null;
   source_url: string | null;
   recipe_ingredients: RecipeIngredient[];
+  required_tools: string[] | null;
+
 }
 
 @Injectable({ providedIn: 'root' })
@@ -58,7 +60,7 @@ export class RecipeService {
       .from('recipes')
       .select(`
         id, title, servings, yield_unit, total_minutes, prep_minutes, cook_minutes,
-        tags, source_url, instructions, image_path,
+        tags, source_url, instructions, image_path, required_tools,
         recipe_ingredients (
           id, quantity, unit, grams, note, section, sort_order,
           ingredients ( name )
@@ -73,5 +75,9 @@ export class RecipeService {
   photoUrl(path: string | null | undefined): string | null {
     if (!path) return null;
     return this.supabase.storage.from('recipe-photos').getPublicUrl(path).data.publicUrl;
+  }
+
+  toolIconUrl(name: string): string {
+  return this.supabase.storage.from('required-tool-icons').getPublicUrl(`${name}.png`).data.publicUrl;
   }
 }

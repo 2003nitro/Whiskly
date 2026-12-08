@@ -57,6 +57,20 @@
 
       <div class="layout">
         <section class="panel">
+          @if (r.required_tools && r.required_tools.length > 0) {
+            <div class="tool-banner">
+              <p class="tool-banner-label">Tools needed:</p>
+              <div class="tool-banner-text-row">
+                @for (tool of r.required_tools; track tool) {
+                  <div class="tool-item">
+                    <img class="tool-icon" [src]="toolIcon(tool)" alt="" loading="lazy" (error)="hideBroken($event)" />
+                    <p class="tool-banner-text">{{ tool }}</p>
+                  </div>
+                }
+              </div>
+          </div>
+          }
+
           <div class="panel-head">
             <h2>Ingredients</h2>
             <span class="count">{{ checkedCount() }} of {{totalIngredients() }} on hand</span>
