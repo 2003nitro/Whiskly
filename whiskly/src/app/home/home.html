@@ -1,7 +1,16 @@
 <h1 class="page-title">What are you making?</h1>
 <p class="subtitle">Pick a category</p>
 
+
+<div class="searchbar">
+  <input #box class="search" type="search" enterkeyhint="search"
+         placeholder="Search recipes or #tags" aria-label="Search recipes"
+         (keydown.enter)="search(box.value)" />
+  <button type="button" class="search-btn" (click)="search(box.value)">Search</button>
+</div>
+
 <ul class="grid">
+  
   @for (c of categories; track c.slug) {
     <li>
       <a class="tile" [class.all]="c.slug === 'all'" [routerLink]="['/category', c.slug]">
@@ -10,4 +19,5 @@
       </a>
     </li>
   }
+  
 </ul>

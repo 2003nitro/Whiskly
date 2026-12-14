@@ -33,6 +33,9 @@ body {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-decoration: none;
   font-size: 1.25rem;
   font-weight: 700;
@@ -40,8 +43,41 @@ body {
   color: var(--accent);
 }
 
+.brand-icon {
+  width: 2rem;
+  height: 2rem;
+  max-width: none;
+  object-fit: contain;
+}
+
 main {
   max-width: 72rem;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3rem;
+}
+
+.searchbar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+.search {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.search-btn {
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #1a1209;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
 }

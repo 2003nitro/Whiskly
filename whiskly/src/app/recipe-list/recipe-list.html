@@ -8,8 +8,14 @@
 } @else if (recipes().length === 0) {
   <p class="status">No recipes in this category yet.</p>
 } @else {
+  <div class="searchbar">
+    <input class="search" type="search" placeholder="Search this list or #tags" aria-label="Search recipes"
+           [value]="query()" (input)="onSearch($event)" />
+  </div>
   <div class="list-head">
-    <p class="subtitle">{{ recipes().length }} saved</p>
+    <p class="subtitle">
+      @if (query()) { {{ visible().length }} of {{ recipes().length }} match } @else { {{ recipes().length }} saved }
+    </p>
     @if (hasPhoto()) {
       <label class="switch">
         <input type="checkbox" role="switch" 
@@ -19,9 +25,11 @@
       </label>
     }
   </div>
-
+  @if (visible().length === 0) {
+    <p class="status">No recipes match "{{ query() }}".</p>
+  }
   <ul class="grid">
-    @for (r of recipes(); track r.id) {
+    @for (r of visible(); track r.id) {
       <li>
         <a class="card" [routerLink]="['/recipe', r.id]">
           @if (prefs.showPhotos()){
