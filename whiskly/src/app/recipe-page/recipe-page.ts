@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { RecipeDetail, RecipeIngredient, RecipeService } from '../recipe.service';
 import { Location } from '@angular/common';
 
@@ -14,6 +14,7 @@ export class RecipePage {
   private route = inject(ActivatedRoute);
   private recipeId = 0;
   private location = inject(Location);
+  private router = inject(Router);
 
   checked = signal<Set<number>>(new Set());
   doneSteps = signal<Set<number>>(new Set());
@@ -36,6 +37,15 @@ export class RecipePage {
   const ids = new Set(this.recipe()?.recipe_ingredients.map(i => i.id));
   return [...this.checked()].filter(id => ids.has(id)).length;
 });
+
+
+  goBack(): void {
+    if (window.history.length > 1) {
+      this.location.back();                          // back to the list you came from
+    } else {
+      this.router.navigate(['/category', 'all']);    // opened directly: go to all recipes
+    }
+  }
 
 
   setMultiplier(value: number) {

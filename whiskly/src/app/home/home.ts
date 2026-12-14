@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { CATEGORIES } from '../categories';
 
 @Component({
@@ -9,5 +9,12 @@ import { CATEGORIES } from '../categories';
   templateUrl: './home.html',
 })
 export class Home {
+  private router = inject(Router);
   categories = CATEGORIES;
+
+  search(term: string): void {
+    const q = term.trim();
+    if (!q) return;
+    this.router.navigate(['/category', 'all'], { queryParams: { q } });
+  }
 }

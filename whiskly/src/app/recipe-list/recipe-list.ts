@@ -3,6 +3,7 @@ import { RecipeService, RecipeSummary } from '../recipe.service';
 import { PreferencesService } from '../preferences.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CATEGORIES } from '../categories';
+import { matchesQuery } from '../search'; 
 
 @Component({
   selector: 'app-recipe-list',
@@ -13,6 +14,13 @@ import { CATEGORIES } from '../categories';
 export class RecipeList {
   private service = inject(RecipeService);
   private route = inject(ActivatedRoute);
+
+  query = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
+  visible = computed(() => this.recipes().filter(r => matchesQuery(r, this.query())));
+
+  onSearch(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
+  }
 
   recipes = signal<RecipeSummary[]>([]);
   loading = signal(true);
